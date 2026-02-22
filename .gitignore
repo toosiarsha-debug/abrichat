@@ -1,0 +1,7 @@
+node_modules/
+public/uploads/
+*.sqlite
+*.db
+*.log
+.DS_Store
+*.pid
