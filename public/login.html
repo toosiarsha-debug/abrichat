@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abrichat - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-head">
+      <div class="logo-circle">
+        <img src="logo.png" alt="Abrichat logo" class="logo-img" />
+      </div>
+      <div>
+        <div class="app-name">Abrichat</div>
+        <div class="app-tag">Cloud chat made simple</div>
+      </div>
+    </div>
+
+    <h1 class="auth-title">Login</h1>
+    <p class="auth-subtitle">Welcome back. Sign in to your messages.</p>
+
+    <input id="username" class="auth-input" placeholder="Username" />
+    <input id="password" class="auth-input" type="password" placeholder="Password" />
+
+    <button id="btnLogin" class="btn" style="margin-top:12px;width:100%;">Login</button>
+
+    <div id="msg" class="hint"></div>
+
+    <div class="auth-foot">
+      Do not have an account?
+      <a href="register.html">Create one</a>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("btnLogin");
+    const msg = document.getElementById("msg");
+
+    btn.addEventListener("click", async () => {
+      msg.textContent = "";
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await res.json();
+
+      if (!data.ok) {
+        msg.textContent = data.error || "Login failed.";
+        return;
+      }
+
+      window.location.href = "/";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abrichat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="chat-shell">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="logo-circle">
+            <img src="logo.png" alt="Abrichat logo" class="logo-img" />
+          </div>
+          <div>
+            <div class="app-name">Abrichat</div>
+            <div class="app-tag">Cloud chat made simple</div>
+          </div>
+        </div>
+        <button id="btnLogout" class="btn-outline">Logout</button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="btnAddFriend" class="btn-primary">Add friend</button>
+        <button id="btnNewGroup" class="btn-outline">New group</button>
+      </div>
+
+      <div class="friend-requests">
+        <div class="friend-requests-title">Requests</div>
+        <div id="friendRequests" class="friend-requests-list"></div>
+      </div>
+
+      <input id="chatSearch" class="search" placeholder="Search chats" />
+      <div id="chatList" class="chat-list"></div>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <button id="mobileBack" class="mobile-back" type="button">Back</button>
+        <div class="chat-header-title-wrap">
+          <div id="chatTitle">Select a chat</div>
+          <div id="chatSubtitle" class="chat-subtitle">Pick a conversation from the left.</div>
+          <div id="groupMembers" class="group-members"></div>
+        </div>
+        <div class="chat-header-actions">
+          <button id="btnAddMembers" class="btn-outline" type="button">Add members</button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages"></div>
+
+      <form id="form" class="chat-input">
+        <div id="replyBar" class="reply-bar hidden">
+          <div class="reply-meta">
+            <div id="replyTitle" class="reply-title">Replying to</div>
+            <div id="replyPreview" class="reply-preview"></div>
+          </div>
+          <button id="replyCancel" class="reply-cancel" type="button">×</button>
+        </div>
+        <div class="chat-input-row">
+          <button id="btnImage" class="btn-outline btn-image" type="button">+</button>
+          <input id="text" placeholder="Write a message..." autocomplete="off" />
+          <button type="submit">Send</button>
+        </div>
+        <input id="imageInput" type="file" accept="image/*" hidden />
+      </form>
+    </main>
+  </div>
+
+  <div id="groupModal" class="modal hidden">
+    <div class="modal-card">
+      <div id="groupModalTitle" class="modal-title">Create group</div>
+      <input id="groupModalName" class="auth-input" placeholder="Group name" />
+      <div id="groupModalList" class="modal-list"></div>
+      <div class="modal-actions">
+        <button id="groupModalCancel" class="btn-outline" type="button">Cancel</button>
+        <button id="groupModalSubmit" class="btn-primary" type="button">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="client.js" defer></script>
+</body>
+</html>
